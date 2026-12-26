@@ -1,0 +1,22 @@
+% Default: use SimSun/SimHei/KaiTi when all are installed; otherwise Fandol.
+\input{config}
+\expandafter\documentclass\expandafter[\PortfolioFontOptions]{tufte-cn}
+\ConfigurePortfolio
+\begin{document}
+\MakePortfolioCover
+\MakePortfolioAbstract
+\tableofcontents
+\PortfolioMainMatter
+\input{chapters/01-overview}
+\input{chapters/02-course}
+\input{chapters/03-design}
+\input{chapters/04-process}
+\input{chapters/05-gallery}
+\input{chapters/06-reflection}
+% A short bibliography shares the final reflection page in this example.
+% Remove this override to retain the upstream separate bibliography chapter.
+\renewcommand{\bibsection}{\section*{\bibname}\phantomsection
+  \addcontentsline{toc}{chapter}{\bibname}}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

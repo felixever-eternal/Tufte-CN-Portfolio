@@ -1,0 +1,42 @@
+% SPDX-License-Identifier: Apache-2.0
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/contents}[2026/12/26 Full-width standalone contents]
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \clearpage % ship all previous text and floats before entering contents
+  \begingroup
+    \markboth{目录}{}\phantomsection
+    \pdfbookmark[0]{目录}{tcn.contents}
+    \begin{fullwidth}
+      \vspace*{8mm}
+      {\centering\fontsize{17.2}{23}\selectfont\PortfolioHei 目录\par}
+      \vspace{12mm}
+      \fontsize{12}{18}\selectfont\PortfolioSong
+      \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
+      \def\@pnumwidth{2.8em}\def\@tocrmarg{3.6em}
+      \@starttoc{toc}
+    \end{fullwidth}
+    \clearpage % also keeps later body material off every contents page
+  \endgroup}
+\renewcommand*{\l@chapter}[2]{%
+  \ifnum\c@tocdepth>\m@ne
+    \addpenalty{-\@highpenalty}\vskip 10pt plus 2pt
+    \begingroup
+      \PortfolioHei\bfseries
+      \setlength{\@tempdima}{1.6em}
+      \parindent\z@\rightskip\@tocrmarg\parfillskip-\rightskip
+      \leavevmode\advance\leftskip\@tempdima\hskip-\leftskip
+      #1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\renewcommand*{\l@section}[2]{%
+  \begingroup\PortfolioSong\normalfont\PortfolioSong
+    \@dottedtocline{1}{1.6em}{2.5em}{#1}{#2}%
+  \endgroup}
+\renewcommand*{\l@subsection}[2]{%
+  \begingroup\normalfont\PortfolioSong
+    \@dottedtocline{2}{4.1em}{3.6em}{#1}{#2}%
+  \endgroup}
+\makeatother
+\endinput

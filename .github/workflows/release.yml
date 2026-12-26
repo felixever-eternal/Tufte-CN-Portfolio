@@ -1,0 +1,38 @@
+name: Validate and release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+  release:
+    needs: validate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: portfolio-example
+          path: build/release
+      - name: Package tagged source and tested PDF
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=Tufte-CN-Portfolio/ -o "dist/Tufte-CN-Portfolio-${VERSION}.zip" HEAD
+          cp build/release/ci/example.pdf dist/example.pdf
+      - name: Publish validated release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" "dist/Tufte-CN-Portfolio-${VERSION}.zip" dist/example.pdf --verify-tag --title "$VERSION" --notes-file "docs/RELEASE-${VERSION}.md"

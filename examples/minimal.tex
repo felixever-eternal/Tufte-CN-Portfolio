@@ -1,0 +1,14 @@
+% Build from the project root: latexmk -xelatex examples/minimal.tex
+\documentclass[fontmode=auto]{tufte-cn}
+\PortfolioSetup{title={我的课程项目},author={作者},cover=text,toc-depth=2}
+\begin{document}
+\MakePortfolioCover
+\MakePortfolioAbstract % omitted automatically when abstract is empty
+\tableofcontents
+\PortfolioMainMatter
+\chapter{项目概述}
+\section{目标与方法}
+在这里写正文。\sidenote{在这里写旁注。}
+\section{成果与反思}
+替换文字、图片和配置信息，即可开始新的报告。
+\end{document}

@@ -1,0 +1,46 @@
+% SPDX-License-Identifier: Apache-2.0
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/layout}[2026/12/26 Minimal Chinese layout]
+\makeatletter
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\bibname}{参考文献}
+% Retain upstream sizes, italic Latin headings and chapter whitespace.
+\titleformat{\chapter}[display]
+  {\relax\begin{fullwidth}\PortfolioHei}
+  {\itshape\huge\thechapter}{0pt}{\huge\rmfamily\itshape}
+  [\end{fullwidth}]
+\titleformat{\section}[hang]
+  {\normalfont\Large\itshape\PortfolioHei}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+  {\normalfont\large\itshape\PortfolioHei}{\thesubsection}{1em}{}
+\setsidenotefont{\footnotesize\normalfont\PortfolioSong}
+\setmarginnotefont{\footnotesize\normalfont\PortfolioSong}
+\setcaptionfont{\footnotesize\normalfont\PortfolioSong}
+\setcitationfont{\footnotesize\normalfont\PortfolioSong}
+% Upstream smashes full-width captions, so their height is not reserved.
+% Preserve the lower-right placement while reserving actual caption height.
+\renewcommand{\@tufte@float@fullwidth}[3][0pt]{%
+  \vbox{\ifthenelse{\equal{\floatalignment}{b}}%
+    {\hbox to\linewidth{\hfil\raisebox{#1}{\usebox{#3}}}%
+      \vskip20pt\hbox{\usebox{#2}}}%
+    {\hbox{\usebox{#2}}\vskip20pt
+      \hbox to\linewidth{\hfil\raisebox{#1}{\usebox{#3}}}}}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\newcommand{\TCN@headers}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\normalfont\PortfolioKai\nouppercase{\leftmark}}%
+  \fancyhead[R]{\footnotesize\normalfont\thepage}}
+\AtBeginDocument{%
+  \TCN@headers
+  \fancypagestyle{plain}{\TCN@headers}
+  \hypersetup{hidelinks,unicode=true,bookmarksnumbered=true,bookmarksdepth=subsection}}
+% A cover has no folio; later pages share a single continuous sequence.
+\newcommand{\PortfolioMainMatter}{\clearpage\@mainmattertrue\TCN@headers}
+\pdfstringdefDisableCommands{%
+  \def\PortfolioHei{}\def\PortfolioSong{}\def\PortfolioKai{}}
+\makeatother
+\endinput

@@ -1,0 +1,54 @@
+% SPDX-License-Identifier: Apache-2.0
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/fonts}[2026/12/26 CJK fonts without Latin overrides]
+\RequirePackage{xeCJK}
+\makeatletter
+\newif\ifTCN@original
+\newif\ifTCN@available
+\TCN@availabletrue
+\IfFontExistsTF{SimSun}{}{\TCN@availablefalse}
+\IfFontExistsTF{SimHei}{}{\TCN@availablefalse}
+\IfFontExistsTF{KaiTi}{}{\TCN@availablefalse}
+\ifdefstring{\TCN@fontmode}{compatible}{\TCN@originalfalse}{%
+  \ifdefstring{\TCN@fontmode}{auto}{}{%
+    \ifdefstring{\TCN@fontmode}{original}{}{%
+      \PackageError{styles/fonts}{Unknown fontmode: \TCN@fontmode}{Use auto, original, or compatible.}}}%
+  \ifTCN@available
+    \TCN@originaltrue
+  \else
+    \ifTCN@strictfonts
+      \PackageError{styles/fonts}{Required SimSun, SimHei or KaiTi is missing}{Install licensed fonts, or explicitly select fontmode=compatible.}
+    \fi
+    \TCN@originalfalse
+    \PackageWarningNoLine{styles/fonts}{Original CJK fonts unavailable; falling back to Fandol (compatible mode)}%
+  \fi}
+\ifTCN@original
+  \setCJKmainfont[BoldFont=SimSun,ItalicFont=SimSun]{SimSun}
+  \setCJKsansfont[BoldFont=SimHei,ItalicFont=SimHei]{SimHei}
+  \setCJKmonofont[BoldFont=SimSun,ItalicFont=SimSun]{SimSun}
+  \setCJKfamilyfont{song}[BoldFont=SimSun,ItalicFont=SimSun]{SimSun}
+  \setCJKfamilyfont{hei}[BoldFont=SimHei,ItalicFont=SimHei]{SimHei}
+  \setCJKfamilyfont{kai}[BoldFont=KaiTi,ItalicFont=KaiTi]{KaiTi}
+  \def\PortfolioFontMode{original}
+  \typeout{TCN-FONTS: original; SimSun / SimHei / KaiTi}
+\else
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}
+  \setCJKsansfont[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf]{FandolHei-Regular.otf}
+  \setCJKmonofont{FandolSong-Regular.otf}
+  \setCJKfamilyfont{song}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolSong-Regular.otf]{FandolSong-Regular.otf}
+  \setCJKfamilyfont{hei}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf]{FandolHei-Regular.otf}
+  \setCJKfamilyfont{kai}[BoldFont=FandolKai-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolKai-Regular.otf}
+  \def\PortfolioFontMode{compatible}
+  \typeout{TCN-FONTS: compatible; FandolSong / FandolHei / FandolKai}
+\fi
+\xeCJKsetup{PunctStyle=quanjiao,CheckSingle=true}
+% Intentionally no setmainfont/setsansfont/setmonofont or math font change.
+\newcommand{\PortfolioSong}{\CJKfamily{song}}
+\newcommand{\PortfolioHei}{\CJKfamily{hei}}
+\newcommand{\PortfolioKai}{\CJKfamily{kai}}
+\AtBeginDocument{%
+  \begingroup\normalfont\typeout{TCN-LATIN-ROMAN: \fontname\font}%
+  \sffamily\typeout{TCN-LATIN-SANS: \fontname\font}%
+  \ttfamily\typeout{TCN-LATIN-MONO: \fontname\font}\endgroup}
+\makeatother
+\endinput

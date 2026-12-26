@@ -1,0 +1,62 @@
+% SPDX-License-Identifier: Apache-2.0
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/cover}[2026/12/26 Optional cover metadata]
+\makeatletter
+\def\TCN@title{}\def\TCN@english{}\def\TCN@subtitle{}
+\def\TCN@author{}\def\TCN@studentid{}\def\TCN@class{}
+\def\TCN@course{}\def\TCN@supervisor{}\def\TCN@date{}
+\def\TCN@cover{text}\def\TCN@image{}\def\TCN@abstract{}
+\def\TCN@numbering{arabic}\def\TCN@firstpage{1}
+\define@key{portfolio}{title}{\def\TCN@title{#1}}
+\define@key{portfolio}{english-title}{\def\TCN@english{#1}}
+\define@key{portfolio}{subtitle}{\def\TCN@subtitle{#1}}
+\define@key{portfolio}{author}{\def\TCN@author{#1}}
+\define@key{portfolio}{student-id}{\def\TCN@studentid{#1}}
+\define@key{portfolio}{class}{\def\TCN@class{#1}}
+\define@key{portfolio}{course}{\def\TCN@course{#1}}
+\define@key{portfolio}{supervisor}{\def\TCN@supervisor{#1}}
+\define@key{portfolio}{date}{\def\TCN@date{#1}}
+\define@key{portfolio}{cover}{\def\TCN@cover{#1}}
+\define@key{portfolio}{cover-image}{\def\TCN@image{#1}}
+\define@key{portfolio}{abstract}{\long\def\TCN@abstract{#1}}
+\define@key{portfolio}{numbering}{\def\TCN@numbering{#1}}
+\define@key{portfolio}{first-page}{\def\TCN@firstpage{#1}}
+\define@key{portfolio}{toc-depth}{\setcounter{tocdepth}{\numexpr#1-1\relax}}
+\newcommand{\PortfolioSetup}[1]{\setkeys{portfolio}{#1}}
+\newcommand{\TCN@coverfield}[2]{%
+  \ifdefempty{#2}{}{\noindent #1\ifstrempty{#1}{}{\quad}#2\par}}
+\newcommand{\MakePortfolioCover}{%
+  \clearpage\hypersetup{pageanchor=false}\thispagestyle{empty}%
+  \hypersetup{pdftitle={\TCN@title},pdfauthor={\TCN@author},pdfsubject={\TCN@subtitle}}%
+  \begin{fullwidth}
+  \vspace*{12mm}
+  {\huge\PortfolioHei\TCN@title\par}
+  \ifdefempty{\TCN@english}{}{\vspace{7mm}{\Large\itshape\TCN@english\par}}
+  \ifdefempty{\TCN@subtitle}{}{\vspace{7mm}{\large\TCN@subtitle\par}}
+  \ifdefstring{\TCN@cover}{image}{%
+    \ifdefempty{\TCN@image}{}{\vspace{12mm}\noindent
+      \includegraphics[width=\linewidth,height=.40\textheight,keepaspectratio]{\TCN@image}\par}
+  }{\ifdefstring{\TCN@cover}{text}{}{%
+    \PackageError{styles/cover}{Unknown cover mode}{Use text or image.}}}%
+  \vfill
+  \begingroup\small\setlength{\parskip}{3pt}
+  \TCN@coverfield{}{\TCN@author}
+  \TCN@coverfield{学号}{\TCN@studentid}
+  \TCN@coverfield{班级}{\TCN@class}
+  \TCN@coverfield{课程}{\TCN@course}
+  \TCN@coverfield{指导教师}{\TCN@supervisor}
+  \TCN@coverfield{}{\TCN@date}
+  \endgroup
+  \vspace*{8mm}
+  \end{fullwidth}
+  \clearpage\pagenumbering{\TCN@numbering}\setcounter{page}{\TCN@firstpage}%
+  \hypersetup{pageanchor=true}}
+\newcommand{\MakePortfolioAbstract}{%
+  \ifdefempty{\TCN@abstract}{}{%
+    \clearpage\markboth{摘要}{}%
+    \begin{fullwidth}
+      \vspace*{8mm}{\centering\Large\PortfolioHei 摘要\par}\vspace{12mm}
+      \TCN@abstract\par
+    \end{fullwidth}\clearpage}}
+\makeatother
+\endinput

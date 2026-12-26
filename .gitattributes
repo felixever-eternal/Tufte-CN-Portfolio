@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# Preserve upstream source verbatim, including its historical whitespace.
+tufte-common.def -whitespace
+tufte.bst -whitespace

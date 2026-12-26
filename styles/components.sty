@@ -1,0 +1,79 @@
+% SPDX-License-Identifier: Apache-2.0
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/components}[2026/12/26 Reusable portfolio components]
+\makeatletter
+\newcommand{\TCN@caption}[3]{%
+  \ifstrempty{#1}{}{\caption[#1]{#1\ifstrempty{#3}{}{\par\smallskip#3}}%
+    \ifstrempty{#2}{}{\label{#2}}}}
+\NewDocumentCommand{\BodyImage}{m m m O{}}{%
+  \begin{figure}[htbp]\centering
+    \includegraphics[width=\linewidth,keepaspectratio]{#1}
+    \TCN@caption{#2}{#3}{#4}
+  \end{figure}}
+\NewDocumentCommand{\MarginImage}{m m m O{}}{%
+  \begin{marginfigure}\centering
+    \includegraphics[width=\linewidth,keepaspectratio]{#1}
+    \TCN@caption{#2}{#3}{#4}
+  \end{marginfigure}}
+\NewDocumentCommand{\WideImage}{m m m O{}}{%
+  \begin{figure*}[htbp]\centering
+    \includegraphics[width=\linewidth,keepaspectratio]{#1}
+    \TCN@caption{#2}{#3}{#4}
+  \end{figure*}}
+\newcounter{TCN@photo}
+\newlength{\TCN@photowidth}
+\newcommand{\TCN@columns}{2}
+\newcommand{\TCN@gridheight}{48mm}
+% PhotoGrid accepts 2 or 3 columns and any number of rows.
+\NewDocumentEnvironment{PhotoGrid}{O{2} m m}{%
+  \ifnum#1<2\PackageError{styles/components}{PhotoGrid needs 2 or 3 columns}{}\fi
+  \ifnum#1>3\PackageError{styles/components}{PhotoGrid needs 2 or 3 columns}{}\fi
+  \def\TCN@columns{#1}\def\TCN@gridcaption{#2}\def\TCN@gridlabel{#3}
+  \ifnum#1=3\def\TCN@gridheight{34mm}\fi
+  \begin{figure*}[htbp]
+    \setcounter{TCN@photo}{0}
+    \setlength{\TCN@photowidth}{\dimexpr(\linewidth-12pt*(#1-1))/#1\relax}
+    \noindent\ignorespaces
+}{%
+    \par\TCN@caption{\TCN@gridcaption}{\TCN@gridlabel}{}
+  \end{figure*}}
+\NewDocumentCommand{\Photo}{m m}{%
+  \ifnum\value{TCN@photo}>0
+    \ifnum\numexpr\value{TCN@photo}-(\value{TCN@photo}/\TCN@columns)*\TCN@columns\relax=0
+      \par\medskip\noindent
+    \else\hfill\fi
+  \fi
+  \begin{minipage}[t]{\TCN@photowidth}
+    \centering\vspace{0pt}
+    \parbox[c][\TCN@gridheight][c]{\linewidth}{\centering
+      \includegraphics[width=\linewidth,height=\TCN@gridheight,keepaspectratio]{#1}}
+    \ifstrempty{#2}{}{\par\smallskip{\footnotesize\PortfolioSong #2\par}}
+  \end{minipage}%
+  \stepcounter{TCN@photo}\ignorespaces}
+\NewDocumentCommand{\ImageText}{O{left} m m +m m}{%
+  \begin{figure*}[htbp]\noindent
+    \ifstrequal{#1}{left}{%
+      \begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+        \includegraphics[width=\linewidth,keepaspectratio]{#2}\end{minipage}\hfill
+      \begin{minipage}[t]{.46\linewidth}\vspace{0pt}#4\end{minipage}
+    }{%
+      \ifstrequal{#1}{right}{}{\PackageError{styles/components}{Use left or right}{}}
+      \begin{minipage}[t]{.46\linewidth}\vspace{0pt}#4\end{minipage}\hfill
+      \begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+        \includegraphics[width=\linewidth,keepaspectratio]{#2}\end{minipage}}
+    \TCN@caption{#3}{#5}{}
+  \end{figure*}}
+\newcounter{processstep}
+\renewcommand{\theprocessstep}{\arabic{processstep}}
+\NewDocumentEnvironment{ProcessStep}{m O{}}{%
+  \par\Needspace{8\baselineskip}\refstepcounter{processstep}
+  \medskip{\large\PortfolioHei 步骤\ \theprocessstep\quad #1\par}\smallskip
+  \ifstrempty{#2}{}{\noindent\includegraphics[width=.66\linewidth,keepaspectratio]{#2}\par\smallskip}
+  \ignorespaces
+}{\par\medskip}
+\NewDocumentEnvironment{Reflection}{m}{%
+  \par\Needspace{4\baselineskip}\medskip
+  {\PortfolioHei #1\par}\smallskip\ignorespaces
+}{\par}
+\makeatother
+\endinput
