@@ -153,7 +153,7 @@ patch=r'\RequirePackage{etoolbox}'+patch
 build('strict_missing',patch+hide,expect_failure=True)
 fallback=patch+fixture(options='fontmode=auto')
 log,doc=build('automatic_fallback',fallback)
-assert 'falling back to Fandol' in log and 'TCN-FONTS: compatible' in log
+assert 'fallingbacktoFandol' in re.sub(r'\s+','',log) and 'TCN-FONTS: compatible' in log
 doc.close()
 
 floatbody=r'''\chapter{前置内容}PREVIOUSMARK
