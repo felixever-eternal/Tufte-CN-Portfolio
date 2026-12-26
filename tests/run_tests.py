@@ -30,9 +30,15 @@ def build(name, source, expect_failure=False):
     log = (BUILD/(name+'.log')).read_text(encoding='utf-8', errors='replace')
     if expect_failure:
         assert result.returncode != 0, f'{name}: missing-font strict mode did not fail'
-        assert 'Required SimSun, SimHei or KaiTi is missing' in log
+        normalized_log=' '.join(log.split())
+        expected='Required SimSun, SimHei or KaiTi is missing'
+        if expected not in normalized_log:
+            print(log[-7000:])
+        assert expected in normalized_log, f'{name}: failed for an unexpected reason'
         RESULTS[name] = {'expected_failure': True}
         return log, None
+    if result.returncode != 0:
+        print(result.stdout.decode('utf-8',errors='replace')[-7000:])
     assert result.returncode == 0, f'{name}: compilation failed; see {name}.console.txt'
     assert not re.search(r'Missing character:|undefined references|undefined on input line|Overfull \\[hv]box', log, re.I), f'{name}: unresolved warning'
     doc = fitz.open(BUILD/(name+'.pdf'))

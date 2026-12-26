@@ -189,7 +189,7 @@ python scripts/check_pdf.py build/compatible/compatible.pdf --compatible
 blender --background --python scripts/render_assets.py -- --output images
 ```
 
-日常使用不需要 Blender 或 Python；它们只用于素材重建和验证。详见 [AGENTS.md](AGENTS.md) 的长期维护规则与 [验收记录](docs/validation.md)。
+日常使用不需要 Blender 或 Python；它们只用于素材重建和验证。构建工作流锁定官方 Actions 的提交 SHA，并使用 Node.js 24 运行时；失败时保留字体测试诊断，构建仍明确显示失败。详见 [AGENTS.md](AGENTS.md) 的长期维护规则与 [验收记录](docs/validation.md)。
 
 ## 许可证与致谢
 
