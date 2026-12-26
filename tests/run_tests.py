@@ -30,11 +30,12 @@ def build(name, source, expect_failure=False):
     log = (BUILD/(name+'.log')).read_text(encoding='utf-8', errors='replace')
     if expect_failure:
         assert result.returncode != 0, f'{name}: missing-font strict mode did not fail'
-        normalized_log=' '.join(log.split())
-        expected='Required SimSun, SimHei or KaiTi is missing'
+        normalized_log=re.sub(r'\s+','',log)
+        expected=re.sub(r'\s+','','Required SimSun, SimHei or KaiTi is missing')
         if expected not in normalized_log:
             print(log[-7000:])
         assert expected in normalized_log, f'{name}: failed for an unexpected reason'
+        assert 'Packagestyles/fontsError:' in normalized_log
         RESULTS[name] = {'expected_failure': True}
         return log, None
     if result.returncode != 0:
@@ -128,13 +129,15 @@ probe=r'''
 \sffamily\typeout{PROBE-SANS: \fontname\font}
 \ttfamily\typeout{PROBE-MONO: \fontname\font}\endgroup
 \setbox0=\hbox{$x+1=\alpha$}
-\typeout{PROBE-MATH: \fontname\textfont0 / \fontname\textfont1 / \fontname\textfont2}
+\typeout{PROBE-MATH-ROMAN: \fontname\textfont0}
+\typeout{PROBE-MATH-ITALIC: \fontname\textfont1}
+\typeout{PROBE-MATH-SYMBOL: \fontname\textfont2}
 The same Latin text: 0123456789. \textit{Italic}. \textbf{Bold}. $x+1=\alpha$.
 \end{document}
 '''
 base,_=build('upstream_fonts',r'\documentclass[a4paper,oneside,openany,notoc]{tufte-book}'+probe)
 cn,_=build('chinese_fonts',r'\documentclass[fontmode=compatible]{tufte-cn}'+probe)
-latin=lambda text: re.findall(r'PROBE-(?:ROMAN|SANS|MONO|MATH): (.*)',text)
+latin=lambda text: re.findall(r'PROBE-(?:ROMAN|SANS|MONO|MATH-(?:ROMAN|ITALIC|SYMBOL)): (.*)',text)
 assert latin(base)==latin(cn), 'Latin or math font configuration changed'
 RESULTS['latin_equivalence']={'equal':True,'fonts':latin(cn)}
 
